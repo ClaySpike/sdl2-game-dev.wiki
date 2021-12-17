@@ -49,4 +49,29 @@ if (!run) {
 ```
 Above is the code used to poll events. This is inside the main loop of the game, which in my case is a while loop that runs while run > 0.
 
-To poll events you need to use a command called [SDL_PollEvent()](https://wiki.libsdl.org/SDL_PollEvent). This will set the [SDL_Event](https://wiki.libsdl.org/SDL_Event) that you give it to be the next available event.
+To poll events you need to use a command called [SDL_PollEvent()](https://wiki.libsdl.org/SDL_PollEvent). This will set the [SDL_Event](https://wiki.libsdl.org/SDL_Event) that you give it to be the next available event. Then you check to see what type of [SDL_Event](https://wiki.libsdl.org/SDL_Event) this [SDL_Event](https://wiki.libsdl.org/SDL_Event) is. In this case if it is of type SDL_QUIT (which is triggered by the x button in the corner of the window) then we break out of checking for events and then break out of the whole game loop. The reason that [SDL_PollEvent()](https://wiki.libsdl.org/SDL_PollEvent) is written in a loop is so that if there have been multiple events since the last one they can all be dealt with.
+
+## Basic Screen Printing
+```
+SDL_SetRenderDrawColor(renderer, 0x55, 0x55, 0x55, 0xFF);
+SDL_RenderClear(renderer);
+SDL_RenderFillRect(renderer, &SCREEN);
+SDL_RenderPresent(renderer);
+```
+What this code does is print to the screen. This code specifically makes it so the screen is a nice gray color so it doesn't burn your eyes.
+
+[SDL_SetRendererDrawColor()](https://wiki.libsdl.org/SDL_SetRenderDrawColor) sets the color that the renderer will draw in. This is used when using functions like [SDL_RenderFillRect()](https://wiki.libsdl.org/SDL_RenderFillRect) that have the renderer drawing shapes.
+
+[SDL_RendererClear()](https://wiki.libsdl.org/SDL_RenderClear) removes anything that was previously drawn to the renderer. This is useful if you could have some of what was last printed show up on the screen.
+
+[SDL_RenderFillRect()](https://wiki.libsdl.org/SDL_RenderFillRect) draws a filled rectangle to the position and size of the given [SDL_Rect](https://wiki.libsdl.org/SDL_Rect). This is used here to print the gray color to the entire screen using the predefined screen size.
+
+[SDL_RenderPresent()](https://wiki.libsdl.org/SDL_RenderPresent) takes what was drawn in the renderer and prints it to the window.
+
+## Cleaning Up
+```
+SDL_DestroyRenderer(renderer);
+SDL_DestroyWindow(window);
+SDL_Quit();
+```
+This section of the code cleans up what was used in SDL2 that has to be destroyed, and later we will include in here code for freeing used manually allocated memory. For now though these are the only functions that are needed to undo the window.
